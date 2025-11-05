@@ -1,0 +1,50 @@
+:root{
+  --accent:#2d9cdb;
+  --muted:#666;
+  --card:#fff;
+  --bg:#f5f7fb;
+  --danger:#e74c3c;
+}
+
+*{box-sizing:border-box}
+body{
+  font-family:Inter,system-ui,Segoe UI,Roboto,Arial;
+  margin:0;background:var(--bg);color:#111;
+  display:flex;flex-direction:column;min-height:100vh;
+}
+header{
+  padding:18px;border-bottom:1px solid #eee;background:#fff;display:flex;align-items:center;justify-content:space-between;
+}
+header h1{margin:0;font-size:20px}
+.controls{display:flex;align-items:center;gap:8px}
+.controls button{padding:8px 10px;border-radius:6px;border:1px solid #ddd;background:var(--card);cursor:pointer}
+#monthLabel{min-width:180px;text-align:center;font-weight:600}
+
+main{display:flex;gap:18px;padding:18px;flex:1}
+#calendarSection{flex:2}
+#sidePanel{width:320px;background:var(--card);padding:12px;border-radius:8px;box-shadow:0 4px 12px rgba(20,20,40,0.04)}
+
+#calendar{background:var(--card);padding:12px;border-radius:8px;box-shadow:0 4px 12px rgba(20,20,40,0.04)}
+.weekdays, .days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.weekday{font-weight:700;text-align:center;padding:6px 0}
+.dayCell{min-height:80px;padding:8px;border-radius:6px;border:1px dashed transparent;cursor:pointer;position:relative}
+.dayNumber{position:absolute;top:6px;left:8px;font-weight:600}
+.dayCell.empty{background:transparent;border:none;cursor:default}
+.dayCell.hasEvent{background:linear-gradient(180deg,#e6f7ff,#d6f0ff);border-color:#bfe3ff}
+.dayCell.today{box-shadow:inset 0 0 0 2px var(--accent)}
+.dayCell:hover{transform:translateY(-2px);transition:all .12s}
+
+#todayList{list-style:none;padding:0;margin:0}
+#todayList li{padding:6px 8px;border-bottom:1px solid #eee;font-size:14px}
+
+form input, form textarea{width:100%;padding:8px;margin:6px 0;border:1px solid #ddd;border-radius:6px}
+form button{padding:8px 12px;background:var(--accent);color:#fff;border:none;border-radius:6px;cursor:pointer}
+
+footer{text-align:center;padding:12px;font-size:12px;color:var(--muted)}
+
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.35);z-index:50}
+.modal-content{width:90%;max-width:720px;background:#fff;padding:18px;border-radius:8px;position:relative;box-shadow:0 8px 30px rgba(0,0,0,0.15)}
+.modal.hidden{display:none}
+.closeBtn{position:absolute;right:10px;top:8px;border:none;background:transparent;font-size:18px;cursor:pointer}
+.eventCard{border:1px solid #eee;padding:10px;border-radius:6px;margin-bottom:8px}
+.muted{color:var(--muted);font-size:13px;margin-top:6px}
